@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "regions": ["bom1"],
+  "installCommand": "cd frontend && npm install --no-audit --no-fund",
+  "buildCommand": "cd frontend && npx vite build && rm -rf ../public && cp -r dist ../public",
+  "outputDirectory": "public",
+  "functions": { "api/index.py": { "maxDuration": 30, "excludeFiles": "{frontend,public,database}/**" } },
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 3 * * *" }],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Frame-Options", "value": "DENY" }, { "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }] }],
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }, { "source": "/(.*)", "destination": "/index.html" }]
+}
