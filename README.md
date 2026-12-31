@@ -70,14 +70,14 @@ flowchart LR
     G -. new infection found .-> B
 ```
 
-| Step | What happens | Code |
-| :--- | :--- | :--- |
-| **Detect** | Fixed rules, plus how far a machine is from its own normal minute. Every alert gives two reasons. | [`detector.py`](backend/detector.py) |
-| **Suspect** | Combines the spread chance of every link an infected machine used. | [`planner.py`](backend/planner.py) |
-| **Forecast** | Counts every combination of links on small networks. Samples 4,000 runs on larger ones. | [`planner.py`](backend/planner.py) |
-| **Cut** | Finds the minimum cut between infected or suspected machines and critical systems. | [`planner.py`](backend/planner.py) |
-| **Approve** | A named person decides. Plans made before the network changed are rejected. | [`incident.py`](backend/incident.py) |
-| **Undo** | Every firewall rule comes with an exact undo. Rules are shown, never run. | [`rules.py`](backend/rules.py) |
+| Step | What happens |
+| :--- | :--- |
+| [**Detect**](backend/detector.py) | Fixed rules, plus how far a machine is from its own normal minute. Every alert gives two reasons. |
+| [**Suspect**](backend/planner.py) | Combines the spread chance of every link an infected machine used. |
+| [**Forecast**](backend/planner.py) | Counts every combination of links on small networks. Samples 4,000 runs on larger ones. |
+| [**Cut**](backend/planner.py) | Finds the minimum cut between infected or suspected machines and critical systems. |
+| [**Approve**](backend/incident.py) | A named person decides. Plans made before the network changed are rejected. |
+| [**Undo**](backend/rules.py) | Every firewall rule comes with an exact undo. Rules are shown, never run. |
 
 <details>
 <summary><b>The maths</b></summary>
@@ -101,12 +101,14 @@ We ran every response against the same 1,000 random networks of 40 machines. Thi
   <img src="docs/evidence.png" width="100%" alt="3D bar chart. Critical system reached: do nothing 94%, isolate the infected 34%, isolate all suspects 13%, LeastCut 2%.">
 </p>
 
-| Response | Critical system reached | Disruption points | Machines infected |
+| Response | Reached | Disruption | Infected |
 | :--- | ---: | ---: | ---: |
 | Do nothing | 94% | 0 | 17.7 |
 | Isolate the infected | 34% | 289 | 7.3 |
 | Isolate all suspects | 13% | 584 | 4.9 |
 | **LeastCut** | **2%** | **101** | **13.8** |
+
+Reached: runs where the attacker got to a critical system. Disruption: average points. Infected: average machines out of 40.
 
 **The trade-off:** LeastCut protects critical systems, not every computer. More ordinary computers get infected than with isolation, so clean them up straight after the cut.
 
