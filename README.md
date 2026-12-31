@@ -293,4 +293,3 @@ To deploy, run `npx vercel --prod` in the project folder. [`vercel.json`](vercel
 
 FastAPI, NetworkX, React, three.js, React Three Fiber, Drei, Vite, and the Atkinson Hyperlegible typeface. Graph-based limits on attacker movement are earlier work, including [Chen et al., arXiv 1905.01002](https://arxiv.org/abs/1905.01002).
 
-**AI use:** built with AI assistance.
